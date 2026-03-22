@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>AI原生组织构建方案 -钉钉悟空</title>
+ <style>
+ * { margin:0; padding:0; box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ line-height:1.6;
+ color: #333;
+ background: #f5f5f5;
+ }
+ .slide {
+ width:100%;
+ min-height:100vh;
+ padding:60px80px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ position: relative;
+ }
+ .slide-cover {
+ background: linear-gradient(135deg, #1a1a2e0%, #16213e100%);
+ color: white;
+ text-align: center;
+ }
+ .slide-section {
+ background: #007AFF;
+ color: white;
+ text-align: center;
+ }
+ .slide-content {
+ background: white;
+ }
+ .slide-case {
+ background: #f8f9fa;
+ }
+ .slide-end {
+ background: linear-gradient(135deg, #1a1a2e0%, #16213e100%);
+ color: white;
+ text-align: center;
+ }
+ h1 {
+ font-size:56px;
+ font-weight:700;
+ margin-bottom:30px;
+ line-height:1.2;
+ }
+ h2 {
+ font-size:42px;
+ font-weight:600;
+ margin-bottom:40px;
+ color: #007AFF;
+ }
+ .slide-section h2, .slide-cover h2, .slide-end h2 {
+ color: white;
+ }
+ h3 {
+ font-size:28px;
+ font-weight:600;
+ margin-bottom:25px;
+ color: #007AFF;
+ }
+ .subtitle {
+ font-size:24px;
+ color: #aaa;
+ margin-top:20px;
+ }
+ .section-number {
+ font-size:120px;
+ font-weight:700;
+ opacity:0.3;
+ margin-bottom:20px;
+ }
+ ul {
+ list-style: none;
+ padding:0;
+ }
+ li {
+ font-size:20px;
+ padding:15px0;
+ padding-left:30px;
+ position: relative;
+ border-bottom:1px solid #eee;
+ }
+ li:before {
+ content: "●";
+ position: absolute;
+ left:0;
+ color: #007AFF;
+ font-size:14px;
+ }
+ .highlight-box {
+ background: #fff3e0;
+ border-left:4px solid #FF6A00;
+ padding:20px25px;
+ margin-top:30px;
+ border-radius:08px8px0;
+ }
+ .highlight-box p {
+ color: #FF6A00;
+ font-size:18px;
+ font-weight:600;
+ }
+ .two-column {
+ display: grid;
+ grid-template-columns:1fr1fr;
+ gap:40px;
+ margin-top:30px;
+ }
+ .column {
+ padding:30px;
+ border-radius:12px;
+ }
+ .column-left {
+ background: #ffebee;
+ }
+ .column-right {
+ background: #e8f5e9;
+ }
+ .column h4 {
+ font-size:22px;
+ margin-bottom:20px;
+ }
+ .column-left h4 {
+ color: #c62828;
+ }
+ .column-right h4 {
+ color: #2e7d32;
+ }
+ .column li:before {
+ content: "-";
+ font-size:20px;
+ }
+ .column-right li:before {
+ content: "+";
+ color: #2e7d32;
+ }
+ .column-left li:before {
+ content: "×";
+ color: #c62828;
+ }
+ .case-card {
+ background: white;
+ border-radius:12px;
+ padding:40px;
+ margin-top:30px;
+ box-shadow:04px20px rgba(0,0,0,0.08);
+ }
+ .case-title {
+ font-size:26px;
+ color: #007AFF;
+ font-weight:600;
+ margin-bottom:25px;
+ }
+ .case-section {
+ margin-bottom:20px;
+ }
+ .case-section strong {
+ color: #007AFF;
+ font-size:16px;
+ }
+ .case-section p {
+ font-size:18px;
+ color: #555;
+ margin-top:8px;
+ }
+ .case-metric {
+ background: #e3f2fd;
+ padding:20px;
+ border-radius:8px;
+ margin-top:25px;
+ }
+ .case-metric p {
+ color: #007AFF;
+ font-size:20px;
+ font-weight:600;
+ }
+ .nav {
+ position: fixed;
+ bottom:30px;
+ right:30px;
+ display: flex;
+ gap:10px;
+ z-index:100;
+ }
+ .nav button {
+ width:50px;
+ height:50px;
+ border-radius:50%;
+ border: none;
+ background: #007AFF;
+ color: white;
+ font-size:20px;
+ cursor: pointer;
+ box-shadow:04px12px rgba(0,122,255,0.4);
+ transition: all0.3s;
+ }
+ .nav button:hover {
+ transform: scale(1.1);
+ background: #0056b3;
+ }
+ .page-indicator {
+ position: fixed;
+ bottom:30px;
+ left:30px;
+ background: rgba(0,0,0,0.7);
+ color: white;
+ padding:10px20px;
+ border-radius:20px;
+ font-size:14px;
+ z-index:100;
+ }
+ .cta-button {
+ display: inline-block;
+ background: #007AFF;
+ color: white;
+ padding:18px50px;
+ border-radius:30px;
+ font-size:20px;
+ font-weight:600;
+ text-decoration: none;
+ margin-top:40px;
+ transition: all0.3s;
+ }
+ .cta-button:hover {
+ background: #0056b3;
+ transform: translateY(-2px);
+ box-shadow:08px20px rgba(0,122,255,0.4);
+ }
+ @media (max-width:768px) {
+ .slide { padding:40px30px; }
+ h1 { font-size:36px; }
+ h2 { font-size:28px; }
+ .two-column { grid-template-columns:1fr; }
+ .section-number { font-size:80px; }
+ }
+ </style>
+</head>
+<body>
+
+<!-- Slide1: Cover -->
+<div class="slide slide-cover" id="slide-1">
+ <h1>AI原生组织构建方案</h1>
+ <p class="subtitle">钉钉悟空 —让每个团队都拥有24小时工作的AI军团</p>
+</div>
+
+<!-- Slide2: Contents -->
+<div class="slide slide-content" id="slide-2">
+ <h2>目录</h2>
+ <ul>
+ <li>OpenClaw火热背后的思考：机遇与隐患</li>
+ <li>钉钉悟空：企业级AI原生工作平台</li>
+ <li>四大核心优势：安全、流程、生态、智能</li>
+ <li>AI原生组织构建路径</li>
+ <li>行业实践案例</li>
+ <li>下一步行动建议</li>
+ </ul>
+</div>
+
+<!-- Slide3: Section1 -->
+<div class="slide slide-section" id="slide-3">
+ <div class="section-number">01</div>
+ <h2>OpenClaw火热背后的思考</h2>
+</div>
+
+<!-- Slide4: OpenClaw Hot -->
+<div class="slide slide-content" id="slide-4">
+ <h2>OpenClaw为何如此火热？</h2>
+ <ul>
+ <li>AI Agent成为2026年最热门的技术趋势，代表人机协作新范式</li>
+ <li>个人用户渴望拥有7×24小时工作的智能助手，提升个人生产力</li>
+ <li>杭州等电商之都大量使用AI进行数据分析、内容创作、运营辅助</li>
+ <li>开源生态快速发展，大量Skill和Agent涌现，降低使用门槛</li>
+ <li>技术社区热情高涨，AI编程、自动化办公成为主流话题</li>
+ </ul>
+ <div class="highlight-box">
+ <p>核心洞察：AI Agent已从概念走向实用，但企业级应用存在巨大鸿沟</p>
+ </div>
+</div>
+
+<!-- Slide5: Risk vs Solution -->
+<div class="slide slide-content" id="slide-5">
+ <h2>OpenClaw的机遇与隐患</h2>
+ <div class="two-column">
+        <div class="column column-left">
+ <h4>个人使用OpenClaw的风险</h4>
+ <ul>
+ <li>信息泄露：AI无法识别对话者身份，内部信息可能暴露</li>
+ <li>数据安全：重要文件可能被误删或篡改，缺乏操作审计</li>
+ <li>恶意技能：约15%的Skill潜藏木马和病毒，威胁企业安全</li>
+ <li>权限失控：缺乏身份验证，任何人可调用AI执行操作</li>
+ <li>行为不可追溯：AI操作过程缺乏记录，无法审计和回溯</li>
+ </ul>
+ </div>
+ <div class="column column-right">
+ <h4>企业级AI的正确打开方式</h4>
+ <ul>
+ <li>身份验证：基于钉钉账号的企业级身份体系</li>
+ <li>安全沙箱：Agent在受控环境中运行，限制操作范围</li>
+ <li>专属模型：支持企业私有化部署，数据不出域</li>
+ <li>技能认证：所有Skill需通过企业安全验证</li>
+ <li>全程审计：AI执行过程全记录，透明可追溯</li>
+ </ul>
+ </div>
+ </div>
+</div>
+
+<!-- Slide6: Enterprise AI Needs -->
+<div class="slide slide-content" id="slide-6">
+ <h2>企业级AI的核心诉求</h2>
+ <ul>
+ <li>安全性：确保AI操作在可控范围内，防止数据泄露和误操作</li>
+ <li>可追溯性：AI执行的每一步都可审计、可回溯、可追责</li>
+ <li>协同性：AI与现有企业系统无缝集成，而非孤立存在</li>
+ <li>专业性：AI需要理解企业业务逻辑，而非通用对话</li>
+ <li>规模化：从个人工具升级为组织能力，惠及全体员工</li>
+ </ul>
+ <div class="highlight-box">
+ <p>关键结论：企业需要的不是"野生"AI，而是"驯化"的AI伙伴</p>
+ </div>
+</div>
+
+<!-- Slide7: Section2 -->
+<div class="slide slide-section" id="slide-7">
+ <div class="section-number">02</div>
+ <h2>钉钉悟空：企业级AI原生工作平台</h2>
+</div>
+
+<!-- Slide8: What is Wukong -->
+<div class="slide slide-content" id="slide-8">
+ <h2>什么是钉钉悟空？</h2>
+ <ul>
+ <li>全球首个企业级AI原生工作平台，让每个团队拥有24小时工作的AI军团</li>
+ <li>独立应用形态，同时内置到超2000万企业组织的钉钉之中</li>
+ <li>通过本机连接企业工作网络和内部系统，安全、稳定地开展工作</li>
+ <li>支持PC端和手机端，随时随地发布指令，AI持续为你服务</li>
+ <li>基于Agent Runtime构建，包含任务推理引擎、记忆系统、AI工作空间</li>
+ </ul>
+ <div class="highlight-box">
+ <p>核心理念：过去是人用钉钉工作，未来是AI用钉钉工作</p>
+ </div>
+</div>
+
+<!-- Slide9: Architecture -->
+<div class="slide slide-content" id="slide-9">
+ <h2>悟空的系统架构</h2>
+ <ul>
+ <li>底层：Agent Runtime（任务推理引擎 +记忆系统 + AI工作空间 +执行工具）</li>
+ <li>核心能力：OS Independent（跨操作系统）+ LLM Independent（跨模型边界）</li>
+ <li>企业管控：Enterprise Agent Runtime，支持模型调用量、存储空间的精细化管理</li>
+ <li>协同层：植入钉钉所有AI原生产品（AI听记、AI表格、AI搜问、智能硬件）</li>
+ <li>生态层：企业市场发布Skill/Agent，云专家市场提供顶尖专业服务</li>
+ </ul>
+</div>
+
+<!-- Slide10: Section3 -->
+<div class="slide slide-section" id="slide-10">
+ <div class="section-number">03</div>
+ <h2>四大核心优势</h2>
+</div>
+
+<!-- Slide11: Advantage1 -->
+<div class="slide slide-content" id="slide-11">
+ <h2>优势一：安全可信 —四层防护体系</h2>
+ <ul>
+ <li>身份验证层：钉钉账号登录，确保"你的悟空是你的个人助理"</li>
+ <li>安全沙箱层：Agent在受限环境中运行，控制可执行命令和数据访问范围</li>
+ <li>专属模型层：支持企业专属一体机、专属VPC、专属实例，数据不出域</li>
+ <li>专属技能层：所有Skill需通过企业安全认证，防止恶意代码注入</li>
+ </ul>
+ <div class="highlight-box">
+ <p>安全理念：把"龙虾"放进安全沙箱，让AI能力可控释放</p>
+ </div>
+</div>
+
+<!-- Slide12: Advantage2 -->
+<div class="slide slide-content" id="slide-12">
+ <h2>优势二：流程嵌入 — DingTalk CLI</h2>
+ <ul>
+ <li>CLI时代到来：AI成为生产力主体，实现复杂任务的自主决策</li>
+ <li>DingTalk CLI植入所有可执行体（手机、电脑、手表、机床、IoT设备）</li>
+ <li>一行命令，让AI连接企业一切：人、财、物、事</li>
+ <li>GUI系统转换为AI可执行的CLI系统，8大工程体系支撑</li>
+ <li>5层安全框架 +4道安全防线，确保企业级安全</li>
+ </ul>
+ <div class="highlight-box">
+ <p>变革意义：公司本体成为可编程整体，流程、人员、服务可被AI理解和重组</p>
+ </div>
+</div>
+
+<!-- Slide13: Advantage3 -->
+<div class="slide slide-content" id="slide-13">
+ <h2>优势三：生态延展 — Skill市场</h2>
+ <ul>
+ <li>企业市场：发布各行各业Skill和Agent，按需调用</li>
+ <li>云专家市场：连接顶尖HR、电商专家等专业服务</li>
+ <li>AI能力中心：全球最大的企业级MCP广场和Skill广场</li>
+ <li>企业需求中心：连接全球AI工程师，快速解决企业问题</li>
+ <li>AI创新工场：提供AI产品孵化和上线支持，免办公场地费</li>
+ </ul>
+ <div class="highlight-box">
+ <p>生态价值：让知识和经验转化为AI Skill，实现岗位能力的数字化沉淀</p>
+ </div>
+</div>
+
+<!-- Slide14: Advantage4 -->
+<div class="slide slide-content" id="slide-14">
+ <h2>优势四：智能协同 — AI原生产品矩阵</h2>
+ <ul>
+ <li>RealDoc真经系统：AI-Native文件系统，支持过程导向保存</li>
+ <li>AI听记：方言识别15种，同声传译79种语言</li>
+ <li>AI表格：数据自由存取，与AI协同工作</li>
+ <li>AI搜问：企业内部智能搜索和问答</li>
+ <li>智能硬件：DingTalk A1 PRO、挂耳式A1等AI硬件生态</li>
+ </ul>
+ <div class="highlight-box">
+ <p>协同理念：不只是AI在工作，人和AI之间也要高效协同</p>
+ </div>
+</div>
+
+<!-- Slide15: Section4 -->
+<div class="slide slide-section" id="slide-15">
+ <div class="section-number">04</div>
+ <h2>AI原生组织构建路径</h2>
+</div>
+
+<!-- Slide16: What is AI Native Org -->
+<div class="slide slide-content" id="slide-16">
+ <h2>什么是AI原生组织？</h2>
+ <ul>
+ <li>组织形态变革：从"人驱动"到"AI驱动"，AI成为工作主体</li>
+ <li>流程重构：所有业务流程变成"可编程体系"，支持AI理解和执行</li>
+ <li>人机协作新范式：1人+悟空=1支专业团队，释放人类创造力</li>
+ <li>知识沉淀：岗位知识和经验转化为AI Skill，实现组织智慧资产化</li>
+ <li>持续进化：AI在每次任务执行中学习和优化，组织能力自动升级</li>
+ </ul>
+ <div class="highlight-box">
+ <p>核心特征：AI不是工具，而是组织的数字员工</p>
+ </div>
+</div>
+
+<!-- Slide17: Path1 -->
+<div class="slide slide-content" id="slide-17">
+ <h2>构建路径一：基础设施层</h2>
+ <ul>
+ <li>部署钉钉悟空：在PC端和移动端安装悟空应用，接入企业网络</li>
+ <li>建立身份体系：基于钉钉组织架构，配置AI使用权限</li>
+ <li>配置安全策略：设置安全沙箱范围、专属模型、技能白名单</li>
+ <li>接入企业系统：通过DingTalk CLI连接ERP、CRM、OA等内部系统</li>
+ <li>部署智能硬件：根据业务场景配置AI听记、智能工位等硬件</li>
+ </ul>
+</div>
+
+<!-- Slide18: Path2 -->
+<div class="slide slide-content" id="slide-18">
+ <h2>构建路径二：能力建设层</h2>
+ <ul>
+ <li>梳理高频场景：识别企业内部可AI化的重复性工作场景</li>
+ <li>开发专属Skill：将业务流程转化为AI可执行的Skill</li>
+ <li>建设知识库：沉淀企业文档、数据、经验到RealDoc系统</li>
+ <li>培训数字员工：配置AI角色、权限、工作范围</li>
+ <li>建立协作机制：明确人机分工，设计AI辅助决策流程</li>
+ </ul>
+</div>
+
+<!-- Slide19: Path3 -->
+<div class="slide slide-content" id="slide-19">
+ <h2>构建路径三：规模化推广</h2>
+ <ul>
+ <li>试点验证：选择1-2个业务场景进行AI化试点</li>
+ <li>效果评估：量化AI带来的效率提升和成本节约</li>
+ <li>经验沉淀：将成功案例转化为可复制的Skill模板</li>
+ <li>全面推广：在组织内规模化部署AI能力</li>
+ <li>持续优化：基于使用数据不断迭代AI能力</li>
+ </ul>
+ <div class="highlight-box">
+ <p>关键成功因素：高层支持 +场景聚焦 +快速迭代</p>
+ </div>
+</div>
+
+<!-- Slide20: Section5 -->
+<div class="slide slide-section" id="slide-20">
+ <div class="section-number">05</div>
+ <h2>行业实践案例</h2>
+</div>
+
+<!-- Slide21: Case1 -->
+<div class="slide slide-case" id="slide-21">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人门店：智能门店团队</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>线下门店需要引流获客，传统方式依赖人工发传单、运营社交媒体</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空自动分析竞品、模仿爆款内容、提升流量曝光、自动回复客户咨询</p>
+ </div>
+ <div class="case-metric">
+ <p>1个店长 +悟空 =智能门店团队，7×24小时在线获客</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide22: Case2 -->
+<div class="slide slide-case" id="slide-22">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人开发团队：超级研发团队</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>客户需要SRM供应商管理系统，传统开发需要2-3个工程师、2周时间</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空15分钟自动生成完整系统，支持需求变更后自动重写</p>
+ </div>
+ <div class="case-metric">
+ <p>1个开发者 +悟空 =产品经理+设计师+研发工程师+部署工程师</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide23: Case3 -->
+<div class="slide slide-case" id="slide-23">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人猎头团队：超级招聘团队</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>猎头需要筛选海量简历，人工匹配效率低、易遗漏</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空自动分析人岗匹配度，生成完整岗位分析报告和面试辅导方案</p>
+ </div>
+ <div class="case-metric">
+ <p>1个猎头 +悟空 =超级招聘团队，可同时跟进200个客户</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide24: Case4 -->
+<div class="slide slide-case" id="slide-24">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人财务团队：高效财务团队</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>财务需要处理开票、记账、现金日报等重复性工作</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空自动完成OCR识别、记账、生成会计凭证、查询15家银行流水</p>
+ </div>
+ <div class="case-metric">
+ <p>1个财务 +悟空 =高效财务团队，CFO随时待命</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide25: Case5 -->
+<div class="slide slide-case" id="slide-25">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人电商团队：重构电商人效</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>电商运营涉及选品、上架、数据分析、主图优化等繁杂工作</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空自动完成1688选品、供应商背调、铺货上架、经营周报生成</p>
+ </div>
+ <div class="case-metric">
+ <p>1个店主 +悟空 =一支电商团队，实现80分运营自动化</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide26: Case6 -->
+<div class="slide slide-case" id="slide-26">
+ <h2>行业案例</h2>
+ <div class="case-card">
+ <div class="case-title">一人制造团队：生产力在线化</div>
+ <div class="case-section">
+ <strong>场景：</strong>
+ <p>制造业产品结构设计依赖外包，周期长、质量不稳定</p>
+ </div>
+ <div class="case-section">
+ <strong>成果：</strong>
+ <p>悟空自动完成结构设计分析、BOM拆解、加工设计、项目排班</p>
+ </div>
+ <div class="case-metric">
+ <p>1个制造人员 +悟空 = AI大脑+AI手脚，连接工厂设计与生产</p>
+ </div>
+ </div>
+</div>
+
+<!-- Slide27: Section6 -->
+<div class="slide slide-section" id="slide-27">
+ <div class="section-number">06</div>
+ <h2>下一步行动建议</h2>
+</div>
+
+<!-- Slide28: Action Plan -->
+<div class="slide slide-content" id="slide-28">
+ <h2>立即行动：三步启动AI原生组织</h2>
+ <ul>
+ <li>第一步：体验悟空（1周内）——申请邀测资格，在1-2个场景体验AI能力</li>
+ <li>第二步：试点验证（1个月内）——选择高频重复场景，部署专属AI解决方案</li>
+ <li>第三步：规模化推广（3个月内）——基于试点成果，制定组织级AI化路线图</li>
+ </ul>
+ <div class="highlight-box">
+ <p>关键成功因素：高层支持 +场景聚焦 +快速迭代</p>
+ </div>
+</div>
+
+<!-- Slide29: Commitment -->
+<div class="slide slide-content" id="slide-29">
+ <h2>我们的承诺</h2>
+ <ul>
+ <li>安全可信：企业数据不出域，AI操作全程可控可追溯</li>
+ <li>持续进化：基于69000+项目VOC反馈，持续迭代产品能力</li>
+ <li>生态共建：Skill市场、云专家市场、AI创新工场全面赋能</li>
+ <li>全球布局：全球版悟空支持出海企业，连接全球办公平台</li>
+ <li>公益责任：AI技术助力留守儿童等公益项目，科技呵护人间烟火</li>
+ </ul>
+ <div class="highlight-box">
+ <p>愿景：让每家企业、每个团队都能拥有AI时代的新质生产力</p>
+ </div>
+</div>
+
+<!-- Slide30: End -->
+<div class="slide slide-end" id="slide-30">
+ <h2>开启AI原生组织新时代</h2>
+ <p class="subtitle">钉钉悟空，让每个团队都拥有24小时工作的AI军团</p>
+ <a href="#" class="cta-button">立即申请邀测</a>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+ <button onclick="prevSlide()">←</button>
+ <button onclick="nextSlide()">→</button>
+</div>
+
+<div class="page-indicator" id="page-indicator">1 /30</div>
+
+<script>
+let currentSlide =1;
+const totalSlides =30;
+
+function showSlide(n) {
+ const slides = document.querySelectorAll('.slide');
+ if (n > totalSlides) currentSlide =1;
+ if (n <1) currentSlide = totalSlides;
+ 
+ slides.forEach(slide => {
+ slide.style.display = 'none';
+ });
+ 
+ document.getElementById(`slide-${currentSlide}`).style.display = 'flex';
+ document.getElementById('page-indicator').textContent = `${currentSlide} / ${totalSlides}`;
+}
+
+function nextSlide() {
+ currentSlide++;
+ showSlide(currentSlide);
+}
+
+function prevSlide() {
+ currentSlide--;
+ showSlide(currentSlide);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+ if (e.key === 'ArrowRight' || e.key === ' ') {
+ nextSlide();
+ } else if (e.key === 'ArrowLeft') {
+ prevSlide();
+ }
+});
+
+// Touch/swipe support
+let touchStartX =0;
+let touchEndX =0;
+
+document.addEventListener('touchstart', (e) => {
+ touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', (e) => {
+ touchEndX = e.changedTouches[0].screenX;
+ handleSwipe();
+});
+
+function handleSwipe() {
+ if (touchEndX < touchStartX -50) {
+ nextSlide();
+ }
+ if (touchEndX > touchStartX +50) {
+ prevSlide();
+ }
+}
+
+// Initialize
+showSlide(1);
+</script>
+
+</body>
+</html>
