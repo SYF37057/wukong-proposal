@@ -1,0 +1,35 @@
+/* 科技范儿配色方案 */
+:root {
+  --neon-cyan: #00f2fe;
+  --neon-purple: #764ba2;
+  --deep-space: #0a0a0f;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(0, 242, 254, 0.2);
+}
+
+body {
+  background: var(--deep-space);
+  color: #e0e0e0;
+}
+
+.slide-cover, .slide-end {
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.slide-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.slide-content {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 242, 254, 0.1);
+}
+
+h1, h2 {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px rgba(0, 242, 254, 0.5);
+}

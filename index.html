@@ -337,14 +337,20 @@
 
 <!-- Slide9: Architecture -->
 <div class="slide slide-content" id="slide-9">
- <h2>悟空的系统架构</h2>
+ <h2>悟空的五层架构内核</h2>
+ <div style="text-align:center; margin:30px 0;">
+  <img src="generated_image_1774233530191.jpg" alt="悟空五层架构图" style="max-width:100%; border-radius:12px; border:1px solid rgba(0,242,254,0.3); box-shadow:0 8px 32px rgba(0,242,254,0.2);">
+ </div>
  <ul>
- <li>底层：Agent Runtime（任务推理引擎 +记忆系统 + AI工作空间 +执行工具）</li>
- <li>核心能力：OS Independent（跨操作系统）+ LLM Independent（跨模型边界）</li>
- <li>企业管控：Enterprise Agent Runtime，支持模型调用量、存储空间的精细化管理</li>
- <li>协同层：植入钉钉所有AI原生产品（AI听记、AI表格、AI搜问、智能硬件）</li>
- <li>生态层：企业市场发布Skill/Agent，云专家市场提供顶尖专业服务</li>
+ <li><strong>Agent Runtime 层：</strong>任务推理引擎 +记忆系统+AI 工作空间 +执行工具，OS Independent + LLM Independent</li>
+ <li><strong>Enterprise 企业级能力层：</strong>企业/团队记忆、安全策略内嵌的推理、AI 工作空间、执行工具</li>
+ <li><strong>钉钉 AI 产品矩阵层：</strong>AI 表格、AI 听记、AI 搜问、AI 文档、AI 音视频、AI IM、智能硬件</li>
+ <li><strong>Skill 市场生态层：</strong>企业市场、云专家市场、需求市场、Skill 开发环境</li>
+ <li><strong>MCP 能力中心层：</strong>全球企业级 MCP 广场和 Skill 广场，连接全球 AI 工程师</li>
  </ul>
+ <div class="highlight-box">
+ <p>架构理念：从底层运行时到上层生态，构建完整的企业级 Agent 平台</p>
+ </div>
 </div>
 
 <!-- Slide10: Section3 -->
@@ -356,14 +362,17 @@
 <!-- Slide11: Advantage1 -->
 <div class="slide slide-content" id="slide-11">
  <h2>优势一：安全可信 —四层防护体系</h2>
+ <div style="text-align:center; margin:30px 0;">
+  <img src="generated_image_1774233558418.jpg" alt="四层安全防护图" style="max-width:100%; border-radius:12px; border:1px solid rgba(0,242,254,0.3); box-shadow:0 8px 32px rgba(0,242,254,0.2);">
+ </div>
  <ul>
- <li>身份验证层：钉钉账号登录，确保"你的悟空是你的个人助理"</li>
- <li>安全沙箱层：Agent在受限环境中运行，控制可执行命令和数据访问范围</li>
- <li>专属模型层：支持企业专属一体机、专属VPC、专属实例，数据不出域</li>
- <li>专属技能层：所有Skill需通过企业安全认证，防止恶意代码注入</li>
+ <li><strong>Agent 权限：</strong>悟空仅受你一人调遣，每次回答都会校验身份</li>
+ <li><strong>安全沙箱：</strong>数据永远只在隔离环境中运行，绝不会影响你的系统</li>
+ <li><strong>专属模型：</strong>模型只为你服务，数据绝不会用于训练模型</li>
+ <li><strong>专属技能：</strong>技能需经过企业验证，不能私自创建或安装技能</li>
  </ul>
  <div class="highlight-box">
- <p>安全理念：把"龙虾"放进安全沙箱，让AI能力可控释放</p>
+ <p>悟空的安全能力，是企业部署 Agent 的「定海神针」</p>
  </div>
 </div>
 
@@ -399,16 +408,37 @@
 
 <!-- Slide14: Advantage4 -->
 <div class="slide slide-content" id="slide-14">
- <h2>优势四：智能协同 — AI原生产品矩阵</h2>
- <ul>
- <li>RealDoc真经系统：AI-Native文件系统，支持过程导向保存</li>
- <li>AI听记：方言识别15种，同声传译79种语言</li>
- <li>AI表格：数据自由存取，与AI协同工作</li>
- <li>AI搜问：企业内部智能搜索和问答</li>
- <li>智能硬件：DingTalk A1 PRO、挂耳式A1等AI硬件生态</li>
- </ul>
+ <h2>优势四：智能协同 — AI 原生产品矩阵</h2>
+ <div class="two-column">
+  <div class="column">
+   <h4 style="color:#00f2fe; margin-bottom:15px;">RealDoc 真经系统</h4>
+   <img src="generated_image_1774233586599.jpg" alt="RealDoc 概念图" style="max-width:100%; border-radius:12px; border:1px solid rgba(0,242,254,0.3); box-shadow:0 8px 32px rgba(0,242,254,0.2); margin-bottom:15px;">
+   <ul>
+    <li>AI-Native 文件系统，支持过程导向保存</li>
+    <li>百页文档秒级解析，结构化提取关键信息</li>
+    <li>从聊天到任务执行，完整记录工作过程</li>
+   </ul>
+  </div>
+  <div class="column">
+   <h4 style="color:#00f2fe; margin-bottom:15px;">DingTalk CLI</h4>
+   <img src="generated_image_1774233610803.jpg" alt="CLI 界面图" style="max-width:100%; border-radius:12px; border:1px solid rgba(0,242,254,0.3); box-shadow:0 8px 32px rgba(0,242,254,0.2); margin-bottom:15px;">
+   <ul>
+    <li>一行命令连接企业一切：人、财、物、事</li>
+    <li>GUI 转 CLI，让 AI 可理解和执行流程</li>
+    <li>植入手机、电脑、手表、IoT 设备</li>
+   </ul>
+  </div>
+ </div>
+ <div style="margin-top:25px;">
+  <ul>
+   <li><strong>AI 听记：</strong>方言识别 15 种，同声传译 79 种语言</li>
+   <li><strong>AI 表格：</strong>数据自由存取，与 AI 协同工作</li>
+   <li><strong>AI 搜问：</strong>企业内部智能搜索和问答</li>
+   <li><strong>智能硬件：</strong>DingTalk A1 PRO、挂耳式 A1 等 AI 硬件生态</li>
+  </ul>
+ </div>
  <div class="highlight-box">
- <p>协同理念：不只是AI在工作，人和AI之间也要高效协同</p>
+ <p>协同理念：不只是 AI 在工作，人和 AI 之间也要高效协同</p>
  </div>
 </div>
 
